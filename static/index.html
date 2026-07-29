@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Number Locator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <div class="glass-card">
+            <div class="header">
+                <div class="icon-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                </div>
+                <h1>Number Locator</h1>
+                <p>Find the state and carrier of any Indian mobile number.</p>
+            </div>
+
+            <form id="locator-form">
+                <div class="input-group">
+                    <span class="prefix">+91</span>
+                    <input type="text" id="phone-number" placeholder="Enter 10-digit number" maxlength="10" autocomplete="off" required pattern="[0-9]{10}">
+                </div>
+                <button type="submit" id="submit-btn">
+                    <span class="btn-text">Locate Number</span>
+                    <div class="spinner hidden"></div>
+                </button>
+            </form>
+
+            <div id="result-container" class="hidden">
+                <div class="result-item">
+                    <span class="label">Telecom Circle / State</span>
+                    <span class="value" id="res-region">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Service Provider</span>
+                    <span class="value" id="res-carrier">-</span>
+                </div>
+                <div class="info-note">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    Exact GPS location is restricted by telecom providers.
+                </div>
+            </div>
+            
+            <div id="error-container" class="hidden">
+                <span id="error-message"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
